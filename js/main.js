@@ -37,8 +37,6 @@ const params = {
   trailerLength: DEFAULTS.trailerLength, // loadable bed length (lower deck on a gooseneck)
   deckDrop: DEFAULTS.deckDrop,               // gooseneck: drop between upper and lower decks
   upperDeckLength: DEFAULTS.upperDeckLength, // gooseneck: length of the raised upper deck
-  cargoLength: DEFAULTS.cargo.length,
-  cargoHeight: DEFAULTS.cargo.height,
   verticalStacking: DEFAULTS.verticalStacking,
 };
 
@@ -58,7 +56,6 @@ function rebuild() {
     trailerLength: params.trailerLength,
     deckDrop: params.deckDrop,
     upperDeckLength: params.upperDeckLength,
-    cargo: { length: params.cargoLength, height: params.cargoHeight },
     verticalStacking: params.verticalStacking,
   });
   scene.add(truck);
@@ -80,8 +77,6 @@ goose.add(params, 'upperDeckLength', 0.8, 4.0, 0.05).name('Upper deck length').o
 function updateGooseVisibility() { goose.show(params.trailerType === 'gooseneck'); }
 updateGooseVisibility();
 
-gui.add(params, 'cargoLength', 1, 8, 0.1).name('Cargo length').onChange(rebuild);
-gui.add(params, 'cargoHeight', 0.5, 3, 0.1).name('Cargo height').onChange(rebuild);
 gui.add(params, 'verticalStacking').name('Vertical stacking').onChange(rebuild);
 
 // Controls: drag to rotate, scroll to zoom
